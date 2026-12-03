@@ -1,7 +1,7 @@
 # Lemon Clicker Bug Report
 
 **Name: Tia Lim**
-**Tickets solved: 2** <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
+**Tickets solved: 3** <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
 
 Copy the template below once for each ticket you solved. 
 
