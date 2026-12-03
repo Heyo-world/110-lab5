@@ -54,16 +54,16 @@ app.get("/api/stats", (_req, res) => {
 		total = total + entries[i].score;
 		console.log("index.ts total: ", total);
 		if (entries[i].score > best) {
-			console.log("index.ts best: ", best);
 			best = entries[i].score;
+			console.log("index.ts best: ", best);
 		}
 	}
 
 	// Avoid dividing by zero when there are no scores yet
 	let average = 0;
 	if (entries.length > 0) {
-		console.log("index.ts avg: ", average);
 		average = total / entries.length;
+		console.log("index.ts avg: ", average);
 	}
 
 	res.json({ count: entries.length, best, average });
