@@ -53,7 +53,7 @@ app.get("/api/stats", (_req, res) => {
 	for (let i = 0; i < entries.length; i++) {
 		total = total + entries[i].score;
 		console.log("index.ts total: ", total);
-		if (entries[i].score < best) {
+		if (entries[i].score > best) {
 			console.log("index.ts best: ", best);
 			best = entries[i].score;
 		}
