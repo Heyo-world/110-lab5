@@ -48,7 +48,7 @@ Copy the template below once for each ticket you solved.
 
 ---
 
-## Ticket <number>: 1 Fixed Lemon Random Position Generation
+## Ticket <number>: 3 The lemon only lands in four spots
 
 ### Actual cause
 
@@ -92,7 +92,7 @@ I added console.log("X: ", randomX, "  Y: ", randomY); and confirmed more random
 
 ---
 
-## Ticket <number>: 2 Fixed Repeated Calls of submitScoreToServer()
+## Ticket <number>:  4 Stuck on the Game Over screen
 
 ### Actual cause
 
@@ -138,7 +138,7 @@ The console.log()s aren't repeatedly appearing in the web console, and the resul
 
 ---
 
-## Ticket <number>: 3 Fixed fetching api/stats
+## Ticket <number>: 1 Stats always say "Stats unavailable"
 
 ### Actual cause
 
