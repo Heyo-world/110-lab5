@@ -1,7 +1,8 @@
 # Lemon Clicker Bug Report
 
 **Name: Tia Lim**
-**Tickets solved: 3** <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
+
+**Tickets solved: 1, 2, 3, 4, 5** <!-- e.g. 1, 2, 3, 5, 6 (at least five) -->
 
 Copy the template below once for each ticket you solved. 
 
@@ -152,14 +153,13 @@ The console.log()s aren't repeatedly appearing in the web console, and the resul
 ### Fix
 
 <!-- What did you change, and why does that change fix the problem? -->
-Replaced api/stat with api/stats;
 
 ### How did you find it?
 
 #### Hypothesis testing
 
 **What hypothesis ultimately led you to identify the buggy code, and why?**
-The web console showed a thrown error that "/api/stat" cannot be found. It led me to check fetch("/api/stat"); and index.ts
+The web console showed a thrown error that "/api/stat" cannot be found. It led me to check fetch("/api/stat"); and index.ts. To fix it, I replaced api/stat with api/stats
 
 #### Backward tracing
 
@@ -179,3 +179,75 @@ The web console showed a thrown error that "/api/stat" cannot be found. It led m
 
 <!-- How did you confirm the problem is gone? -->
 The same error is no longer thrown, and the Best, Average, and Scores Saved are now properly shown on the starting screen
+
+---
+
+## Ticket <number>:  5 Leaderboard dates show "undefined"
+
+### Actual cause
+
+<!-- Which file and function was the bug in, and what was wrong with the code?
+     Explain why that code produced the behavior described in the ticket. -->
+
+**File / function:** index.ts
+
+**What was wrong:** In line 4 and 37, the second key of LeaderboardEntry was named wrong (time instead of timestamp)
+
+### Fix
+
+<!-- What did you change, and why does that change fix the problem? -->
+
+### How did you find it?
+
+#### Backward tracing
+
+<!-- Start from the symptom you saw and work backwards, one step at a time,
+     until you reach the buggy line. For each step, note where you looked
+     and what you saw there. Add steps as needed. -->
+
+1. **Symptom:** The top score timestamps always say undefined even though scores are properly formatted in local storage<!-- what you saw, e.g. text on screen, console error -->
+2. **Traced back to:** .timestamp in ResultsScreenView.ts<!-- where that came from, e.g. a function, a request in the Network tab, a server log -->
+3. **Traced back to:** ResultsScreenController.ts, export type LeaderboardEntry
+4. **Traced back to:** index.ts, line 4, type LeaderboardEntry = { score: number; time: string };
+6. **Buggy code:** Line 4 and Line 37 in index.ts<!-- the file, function and line where the trace ended -->
+
+<!-- It is okay to use your judgement here in limiting the number of traceback steps. We want to understand your 
+    reasoning for how you discovered where the bug was -->
+
+I wanted to find a keyword to check if the time was being saved incorrectly, and found the keyword "timestamp" in ResultsScreenView.ts. I have placed a console log for topEntries earlier and found that the times were formatted and sent to leaderboard.json correctly, so I looked for another clue. Afterwards, I realised that the LeaderboardEntry used "time" as its key instead of "timestamp".
+
+### Confirming the fix
+
+<!-- How did you confirm the problem is gone? -->
+The date and times are being properly shown on the results screen, and the console logs are showing "timestamp: "
+---
+---
+
+## Ticket <number>: 2 Best score always shows 0
+
+### Actual cause
+Used wrong inequality < in line 52, causing the if condition to never be true
+
+<!-- Which file and function was the bug in, and what was wrong with the code?
+     Explain why that code produced the behavior described in the ticket. -->
+
+**File / function:** index.ts, app.get("/api/stats", (_req, res) => {
+
+**What was wrong:** In line 52, the wrong inequality (<) was used, causing the if condition to never be true
+
+### Fix
+
+<!-- What did you change, and why does that change fix the problem? -->
+
+### How did you find it?
+
+#### Hypothesis testing
+
+**What hypothesis ultimately led you to identify the buggy code, and why?**
+I added a console log in the if statement to see if "best = entries[i].score;" is ever run. When it never ran, I looked at the inequality at line 52 and noticed that it was wrong.
+
+
+### Confirming the fix
+
+<!-- How did you confirm the problem is gone? -->
+The correct best score is shown on the game screen, and the console logs also only show when a new best score is achieved
